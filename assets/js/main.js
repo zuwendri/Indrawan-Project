@@ -31,7 +31,10 @@
 
   (function () {
     if (/ketentuan\.html$/.test(location.pathname)) return;
-    try { if (localStorage.getItem("peringatan") === "1") return; } catch (e) {}
+    try {
+      var terakhir = Number(localStorage.getItem("peringatan"));
+      if (terakhir && Date.now() - terakhir < 7 * 24 * 60 * 60 * 1000) return;
+    } catch (e) {}
     setTimeout(function () {
       var el = document.createElement("div");
       el.id = "peringatan";
@@ -50,7 +53,7 @@
         '<a href="ketentuan.html" class="text-sm font-semibold text-accent underline underline-offset-4">Baca ketentuan</a>' +
         '</div></div></div>';
       document.body.appendChild(el);
-      try { localStorage.setItem("peringatan", "1"); } catch (e) {}
+      try { localStorage.setItem("peringatan", String(Date.now())); } catch (e) {}
       var tutup = function () {
         document.removeEventListener("keydown", onKey);
         el.classList.add("notice-out");
