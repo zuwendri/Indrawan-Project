@@ -33,7 +33,7 @@
     if (/ketentuan\.html$/.test(location.pathname)) return;
     try {
       var terakhir = Number(localStorage.getItem("peringatan"));
-      if (terakhir && Date.now() - terakhir < 7 * 24 * 60 * 60 * 1000) return;
+      if (terakhir && Date.now() - terakhir < 3 * 24 * 60 * 60 * 1000) return;
     } catch (e) {}
     setTimeout(function () {
       var el = document.createElement("div");
