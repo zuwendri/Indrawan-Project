@@ -158,16 +158,6 @@ html[data-theme="light"] .theme-icon-sun {
 
 @utility eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.2em] text-accent;
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 1.25rem;
-    height: 2px;
-    margin-right: 0.6rem;
-    vertical-align: middle;
-    background: currentColor;
-  }
 }
 
 @utility h2 {
