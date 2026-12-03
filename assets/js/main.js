@@ -28,6 +28,39 @@
     el.target = "_blank"; el.rel = "noopener";
   });
   $$("[data-tel]").forEach(function (el) { el.href = "tel:" + C.kontak.telepon.replace(/[^\d+]/g, ""); });
+
+  (function () {
+    if (/ketentuan\.html$/.test(location.pathname)) return;
+    try { if (localStorage.getItem("peringatan") === "1") return; } catch (e) {}
+    setTimeout(function () {
+      var el = document.createElement("div");
+      el.id = "peringatan";
+      el.className = "notice glass backdrop-blur-xl rounded-2xl p-4";
+      el.setAttribute("role", "region");
+      el.setAttribute("aria-label", "Peringatan penipuan");
+      el.innerHTML =
+        '<div class="flex items-start gap-3">' +
+        '<span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-500/15 text-accent">' +
+        '<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></span>' +
+        '<div class="min-w-0 flex-1">' +
+        '<p class="text-sm font-bold text-white">Waspada penipuan</p>' +
+        '<p class="mt-1 text-sm leading-relaxed text-slate-300">Situs ini tidak meminta pembayaran apa pun. Jangan mentransfer uang kepada pihak yang mengaku mewakili saya sebelum memastikannya langsung kepada saya lewat kontak resmi.</p>' +
+        '<div class="mt-3 flex flex-wrap items-center gap-4">' +
+        '<button type="button" data-tutup class="btn-primary !px-4 !py-2 text-sm">Saya mengerti</button>' +
+        '<a href="ketentuan.html" class="text-sm font-semibold text-accent underline underline-offset-4">Baca ketentuan</a>' +
+        '</div></div></div>';
+      document.body.appendChild(el);
+      try { localStorage.setItem("peringatan", "1"); } catch (e) {}
+      var tutup = function () {
+        document.removeEventListener("keydown", onKey);
+        el.classList.add("notice-out");
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+      };
+      var onKey = function (e) { if (e.key === "Escape") tutup(); };
+      document.addEventListener("keydown", onKey);
+      el.querySelector("[data-tutup]").addEventListener("click", tutup);
+    }, 900);
+  })();
   $$("[data-mail]").forEach(function (el) { el.href = "mailto:" + C.kontak.email; });
 
   var menuBtn = $("#menu-btn"), menu = $("#mobile-menu");
