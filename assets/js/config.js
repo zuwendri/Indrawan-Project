@@ -2,7 +2,7 @@
 window.SITE_CONFIG = {
   brand: "Indrawan",
   marketer: "Indrawan",
-  jabatan: "Marketing Kredit BPR",
+  jabatan: "Marketing Kredit BPR KMC",
   namaBpr: "BPR KMC",
   kontak: {
     whatsapp: "6287780721346",
