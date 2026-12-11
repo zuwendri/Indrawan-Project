@@ -3,6 +3,7 @@ window.SITE_CONFIG = {
   brand: "Indrawan",
   marketer: "Indrawan",
   jabatan: "Marketing Kredit BPR KMC",
+  meta: { pixelId: "1721556889548045" },
   namaBpr: "BPR KMC",
   kontak: {
     whatsapp: "6287780721346",
