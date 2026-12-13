@@ -27,10 +27,30 @@
     el.href = waLink(el.getAttribute("data-wa") || C.pesanWaUmum);
     el.target = "_blank"; el.rel = "noopener";
   });
+  (function () {
+    var norm = function (p) { return p.replace(/(index)?(\.html)?\/?$/, "").replace(/\.html$/, "") || "/"; };
+    var bersih = function () { if (location.hash) history.replaceState(null, "", location.pathname + location.search); };
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target === "_blank") return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin !== location.origin || norm(u.pathname) !== norm(location.pathname) || u.hash.length < 2) return;
+      var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView();
+      bersih();
+    });
+    window.addEventListener("load", function () { setTimeout(bersih, 0); });
+    window.addEventListener("hashchange", function () { setTimeout(bersih, 0); });
+  })();
+
   $$("[data-tel]").forEach(function (el) { el.href = "tel:" + C.kontak.telepon.replace(/[^\d+]/g, ""); });
 
   (function () {
-    if (/ketentuan\.html$/.test(location.pathname)) return;
+    if (/\/ketentuan(\.html)?\/?$/.test(location.pathname)) return;
     try {
       var terakhir = Number(localStorage.getItem("peringatan"));
       if (terakhir && Date.now() - terakhir < 3 * 24 * 60 * 60 * 1000) return;
@@ -50,7 +70,7 @@
         '<p class="mt-1 text-sm leading-relaxed text-slate-300">Situs ini tidak meminta pembayaran apa pun. Jangan mentransfer uang kepada pihak yang mengaku mewakili saya sebelum memastikannya langsung kepada saya lewat kontak resmi.</p>' +
         '<div class="mt-3 flex flex-wrap items-center gap-4">' +
         '<button type="button" data-tutup class="btn-primary !px-4 !py-2 text-sm">Saya mengerti</button>' +
-        '<a href="ketentuan.html" class="text-sm font-semibold text-accent underline underline-offset-4">Baca ketentuan</a>' +
+        '<a href="/ketentuan" class="text-sm font-semibold text-accent underline underline-offset-4">Baca ketentuan</a>' +
         '</div></div></div>';
       document.body.appendChild(el);
       try { localStorage.setItem("peringatan", String(Date.now())); } catch (e) {}
