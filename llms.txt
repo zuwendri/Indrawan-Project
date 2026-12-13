@@ -11,7 +11,7 @@
 
 - [Simulasi angsuran](https://indra-wan.com/#simulasi): hitung angsuran per bulan berdasarkan produk, plafond, dan tenor.
 - [Persyaratan](https://indra-wan.com/#persyaratan): dokumen yang perlu disiapkan.
-- [Pertanyaan umum](https://indra-wan.com/#faq): produk yang cocok, riwayat pinjaman, biaya, dan proses pencairan.
+- [Pertanyaan umum](https://indra-wan.com/#faq): produk yang cocok, riwayat pinjaman, biaya, dan proses pengajuan.
 - [Tentang Indrawan](https://indra-wan.com/#tentang) dan [Kontak](https://indra-wan.com/#kontak).
 - [Ketentuan dan privasi](https://indra-wan.com/ketentuan.html)
 
