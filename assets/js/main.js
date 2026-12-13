@@ -64,6 +64,37 @@
       el.querySelector("[data-tutup]").addEventListener("click", tutup);
     }, 900);
   })();
+
+  (function () {
+    var id = C.meta && C.meta.pixelId;
+    if (!id) return;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", id);
+    window.fbq("track", "PageView");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      if (/^(https:\/\/wa\.me\/|tel:|mailto:)/.test(a.getAttribute("href") || "")) window.fbq("track", "Contact");
+    });
+    var sim = document.getElementById("simulasi");
+    if (!sim) return;
+    var terkirim = false;
+    var kirim = function () {
+      if (terkirim) return;
+      terkirim = true;
+      var aktif = sim.querySelector(".tab-btn.is-active");
+      window.fbq("track", "ViewContent", { content_name: aktif ? aktif.textContent.trim() : "Simulasi", content_category: "Simulasi angsuran" });
+    };
+    sim.addEventListener("click", function (e) { if (e.target.closest(".tab-btn, .chip, #sim-plus, #sim-minus")) kirim(); });
+    sim.addEventListener("input", function (e) { if (e.target.id === "sim-range") kirim(); });
+  })();
   $$("[data-mail]").forEach(function (el) { el.href = "mailto:" + C.kontak.email; });
 
   var menuBtn = $("#menu-btn"), menu = $("#mobile-menu");
