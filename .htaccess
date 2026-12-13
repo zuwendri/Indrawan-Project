@@ -1,3 +1,14 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(kta|kredit-multiguna|ketentuan)\.html[\s?]
+RewriteRule ^(kta|kredit-multiguna|ketentuan)\.html$ /$1 [R=301,L]
+RewriteRule ^(kta|kredit-multiguna|ketentuan)/$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(kta|kredit-multiguna|ketentuan)$ $1.html [L]
+</IfModule>
+
 <IfModule mod_headers.c>
 Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
 <FilesMatch "\.(html|xml|txt|css|js)$">
