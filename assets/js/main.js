@@ -27,24 +27,54 @@
     el.href = waLink(el.getAttribute("data-wa") || C.pesanWaUmum);
     el.target = "_blank"; el.rel = "noopener";
   });
+  var BAGIAN = /^\/(produk|simulasi|tentang|persyaratan|alur|faq|kontak)\/?$/;
+  var BERANDA = !!document.getElementById("produk");
   (function () {
     var norm = function (p) { return p.replace(/(index)?(\.html)?\/?$/, "").replace(/\.html$/, "") || "/"; };
-    var bersih = function () { if (location.hash) history.replaceState(null, "", location.pathname + location.search); };
+    var bagianDari = function (p) { var m = norm(p).match(BAGIAN); return m ? m[1] : ""; };
+    var keBagian = function (id) { var t = document.getElementById(id); if (t) t.scrollIntoView(); return !!t; };
+    var keAtas = function () { window.scrollTo(0, 0); };
+    var alamat = function (path, ganti) {
+      var baru = path + location.search;
+      if (location.pathname + location.search + location.hash === baru) return;
+      history[ganti ? "replaceState" : "pushState"](null, "", baru);
+    };
+    var bersih = function () {
+      if (!location.hash) return;
+      var id = decodeURIComponent(location.hash.slice(1));
+      alamat(BERANDA && BAGIAN.test("/" + id) ? "/" + id : location.pathname, true);
+    };
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || a.target === "_blank") return;
       var u;
       try { u = new URL(a.href, location.href); } catch (x) { return; }
-      if (u.origin !== location.origin || norm(u.pathname) !== norm(location.pathname) || u.hash.length < 2) return;
-      var t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
-      if (!t) return;
+      if (u.origin !== location.origin) return;
+      if (BERANDA) {
+        var b = bagianDari(u.pathname);
+        if (b && keBagian(b)) { e.preventDefault(); alamat("/" + b); return; }
+        if (norm(u.pathname) === "/" && !u.hash) { e.preventDefault(); keAtas(); alamat("/"); return; }
+      }
+      if (norm(u.pathname) !== norm(location.pathname) || u.hash.length < 2) return;
+      var id = decodeURIComponent(u.hash.slice(1));
+      if (id === "konten" || !document.getElementById(id)) return;
       e.preventDefault();
-      t.scrollIntoView();
-      bersih();
+      keBagian(id);
+      alamat(BERANDA && BAGIAN.test("/" + id) ? "/" + id : location.pathname, true);
     });
-    window.addEventListener("load", function () { setTimeout(bersih, 0); });
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (BERANDA && !location.hash && bagianDari(location.pathname)) keBagian(bagianDari(location.pathname));
+        bersih();
+      }, 0);
+    });
     window.addEventListener("hashchange", function () { setTimeout(bersih, 0); });
+    window.addEventListener("popstate", function () {
+      if (!BERANDA) return;
+      var b = bagianDari(location.pathname);
+      if (b) keBagian(b); else keAtas();
+    });
   })();
 
   $$("[data-tel]").forEach(function (el) { el.href = "tel:" + C.kontak.telepon.replace(/[^\d+]/g, ""); });
@@ -111,7 +141,7 @@
       else if (sec) lokasi = sec.id || (sec.getAttribute("aria-labelledby") || "").replace(/^judul-/, "") || "lainnya";
       else if (a.closest("footer")) lokasi = "footer";
       else if (/\bfixed\b/.test(a.className)) lokasi = "tombol-melayang";
-      var hal = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
+      var hal = BERANDA ? "index" : (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
       window.fbq("track", "Contact", { jenis: jenis, lokasi: lokasi, halaman: hal });
     });
     var sim = document.getElementById("simulasi");
