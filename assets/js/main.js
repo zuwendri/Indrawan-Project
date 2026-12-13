@@ -81,7 +81,18 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a) return;
-      if (/^(https:\/\/wa\.me\/|tel:|mailto:)/.test(a.getAttribute("href") || "")) window.fbq("track", "Contact");
+      var h = a.getAttribute("href") || "";
+      var jenis = /^https:\/\/wa\.me\//.test(h) ? "whatsapp" : /^tel:/.test(h) ? "telepon" : /^mailto:/.test(h) ? "email" : "";
+      if (!jenis) return;
+      var lokasi = "lainnya";
+      var sec = a.closest("section");
+      if (a.closest("#mobile-menu")) lokasi = "menu-mobile";
+      else if (a.closest("header")) lokasi = "header";
+      else if (sec) lokasi = sec.id || (sec.getAttribute("aria-labelledby") || "").replace(/^judul-/, "") || "lainnya";
+      else if (a.closest("footer")) lokasi = "footer";
+      else if (/\bfixed\b/.test(a.className)) lokasi = "tombol-melayang";
+      var hal = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
+      window.fbq("track", "Contact", { jenis: jenis, lokasi: lokasi, halaman: hal });
     });
     var sim = document.getElementById("simulasi");
     if (!sim) return;
